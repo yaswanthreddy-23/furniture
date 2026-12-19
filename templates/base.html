@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}FurnishFusion — Modern Furniture Marketplace{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --text: #1f2421;
+      --muted: #6b7280;
+      --primary: #2d5a43;
+      --primary-hover: #214432;
+      --accent: #c88a4b;
+      --border: #e5e1d8;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --warning: #b45309;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .cart-pill {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem !important;
+    }
+    .cart-pill:hover { background: var(--primary-hover); }
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    .flash-list { margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .flash {
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-left: 4px solid;
+    }
+    .flash.success { background: #ecfdf5; color: var(--success); border-color: var(--success); }
+    .flash.danger { background: #fef2f2; color: var(--danger); border-color: var(--danger); }
+    .flash.warning { background: #fffbeb; color: var(--warning); border-color: var(--warning); }
+    .flash.info { background: #eff6ff; color: #1d4ed8; border-color: #1d4ed8; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 3rem;
+    }
+    .badge-aws {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+  </style>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="brand">Furnish<span>Fusion</span></a>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Catalog</a>
+        {% if current_user %}
+          <a href="{{ url_for('orders') }}">My Orders</a>
+          {% if current_user.role == 'admin' %}
+            <a href="{{ url_for('admin') }}">Manage</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">Sign Out ({{ current_user.name.split()[0] }})</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Sign In</a>
+          <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+        <a href="{{ url_for('view_cart') }}" class="cart-pill">Cart ({{ cart_count }})</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>
+      &copy; 2026 FurnishFusion Marketplace. Powered by Flask &amp; AWS
+      <span class="badge-aws">{{ 'AWS Live' if use_aws else 'Local Demo Mode' }}</span>
+    </p>
+  </footer>
+
+  <script>
+    // Auto-dismiss flash messages after 4 seconds
+    setTimeout(() => {
+      document.querySelectorAll('.flash').forEach(el => {
+        el.style.transition = 'opacity 0.4s';
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 400);
+      });
+    }, 4000);
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Catalog | FurnishFusion</title>
+  <style>
+    :root { --bg: #f8f7f4; --surface: #fff; --accent: #2c5e4f; --border: #e5e2dc; --text: #1f2421; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.5rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .container { max-width: 1000px; margin: 2rem auto; padding: 0 5%; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 2rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    input, select, textarea { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; }
+    .btn { background: var(--accent); color: #fff; border: none; padding: 0.7rem 1.4rem; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 1rem; }
+    .btn-del { background: #dc3545; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    .alert { padding: 0.85rem; border-radius: 8px; margin-bottom: 1rem; background: #d1e7dd; color: #0f5132; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">FurnishFusion</a>
+    <a href="{{ url_for('index') }}" style="text-decoration:none; color:var(--text);">View Storefront</a>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom: 1.5rem;">Catalog Management</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+      <h2>Add New Furniture Item</h2>
+      <form method="POST" action="{{ url_for('admin') }}">
+        <input type="hidden" name="action" value="add_product" />
+        <div class="form-grid">
+          <input type="text" name="name" placeholder="Product Name" required />
+          <select name="category">
+            <option>Living Room</option>
+            <option>Dining</option>
+            <option>Bedroom</option>
+            <option>Office</option>
+            <option>Lighting</option>
+          </select>
+          <input type="number" step="0.01" name="price" placeholder="Price (USD)" required />
+          <input type="number" name="stock" placeholder="Stock Quantity" required />
+          <input type="text" name="material" placeholder="Material (e.g., Solid Oak)" />
+          <input type="url" name="image_url" placeholder="Image URL (optional)" />
+        </div>
+        <textarea name="description" rows="2" placeholder="Product description..." style="margin-top:1rem;"></textarea>
+        <button type="submit" class="btn">Add to DynamoDB</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Current Inventory</h2>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+            <tr>
+              <td>{{ p.name }}</td>
+              <td>{{ p.category }}</td>
+              <td>${{ "%.2f"|format(p.price|float) }}</td>
+              <td>{{ p.stock }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('admin') }}">
+                  <input type="hidden" name="action" value="delete_product" />
+                  <input type="hidden" name="product_id" value="{{ p.product_id }}" />
+                  <button type="submit" class="btn-del">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

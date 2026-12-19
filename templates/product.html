@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — FurnishFusion{% endblock %}
+
+{% block extra_css %}
+<style>
+  .detail-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 768px) {
+    .detail-wrap { grid-template-columns: 1fr; }
+  }
+  .detail-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .detail-info { display: flex; flex-direction: column; gap: 1rem; }
+  .detail-cat { color: var(--accent); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+  .detail-price { font-size: 1.8rem; font-weight: 700; color: var(--primary); }
+  .spec-list { list-style: none; border-top: 1px solid var(--border); padding-top: 1rem; }
+  .spec-list li { padding: 0.35rem 0; font-size: 0.95rem; }
+  .qty-form { display: flex; gap: 0.75rem; align-items: center; margin-top: 0.5rem; }
+  .qty-form input {
+    width: 75px;
+    padding: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<p style="margin-bottom: 1rem;"><a href="{{ url_for('index') }}" class="btn btn-outline">&larr; Back to Catalog</a></p>
+<div class="detail-wrap">
+  <img src="{{ product.image_url }}" alt="{{ product.name }}" class="detail-img" />
+  <div class="detail-info">
+    <span class="detail-cat">{{ product.category }}</span>
+    <h1>{{ product.name }}</h1>
+    <div class="detail-price">${{ "%.2f"|format(product.price) }}</div>
+    <p>{{ product.description }}</p>
+    <ul class="spec-list">
+      <li><strong>Material:</strong> {{ product.material }}</li>
+      <li><strong>Dimensions:</strong> {{ product.dimensions }}</li>
+      <li><strong>In Stock:</strong> {{ product.stock }} units</li>
+    </ul>
+    <form method="POST" action="{{ url_for('add_to_cart', product_id=product.product_id) }}" class="qty-form">
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" />
+      <button type="submit" class="btn btn-primary">Add to Cart</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

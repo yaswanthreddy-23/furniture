@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FurnishFusion | Modern Furniture Marketplace</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1f2421;
+      --muted: #6c757d;
+      --accent: #2c5e4f;
+      --accent-hover: #21473c;
+      --border: #e5e2dc;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-left: 0.25rem;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2c5e4f 0%, #1b3a30 100%);
+      color: #fff;
+      padding: 4rem 5%;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 0.75rem; }
+    .hero p { max-width: 640px; margin: 0 auto 1.5rem; opacity: 0.9; }
+    .container { max-width: 1200px; margin: 2rem auto; padding: 0 5%; }
+    .alerts { margin-bottom: 1.5rem; }
+    .alert {
+      padding: 0.85rem 1.2rem;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    .alert-success { background: #d1e7dd; color: #0f5132; }
+    .alert-warning { background: #fff3cd; color: #664d03; }
+    .alert-danger { background: #f8d7da; color: #842029; }
+    .alert-info { background: #cff4fc; color: #055160; }
+    .filter-bar {
+      background: var(--surface);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+    .category-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .pill {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .search-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    input, select {
+      padding: 0.55rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .card-title { font-size: 1.15rem; margin: 0.35rem 0; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .price { font-size: 1.25rem; font-weight: 700; color: var(--text); }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">FurnishFusion</a>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}">Catalog</a>
+      <a href="{{ url_for('cart') }}">Cart <span class="badge">{{ cart_count }}</span></a>
+      {% if current_user %}
+        <a href="{{ url_for('orders') }}">Orders</a>
+        <a href="{{ url_for('admin') }}">Manage</a>
+        <a href="{{ url_for('logout') }}">Logout ({{ current_user }})</a>
+      {% else %}
+        <a href="{{ url_for('admin') }}">Manage</a>
+        <a href="{{ url_for('login') }}">Sign In</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Curated Furniture for Modern Living</h1>
+    <p>Discover handcrafted pieces designed for comfort, longevity, and timeless style. Powered by AWS DynamoDB &amp; SNS.</p>
+  </section>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if not db_connected %}
+      <div class="alert alert-info">
+        Showing local demo catalog. Configure AWS DynamoDB tables to enable live cloud persistence.
+      </div>
+    {% endif %}
+
+    <div class="filter-bar">
+      <div class="category-pills">
+        {% for cat in categories %}
+          <a href="{{ url_for('index', category=cat, search=search_query, max_price=max_price) }}"
+             class="pill {% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+        {% endfor %}
+      </div>
+      <form class="search-form" method="GET" action="{{ url_for('index') }}">
+        <input type="hidden" name="category" value="{{ selected_category }}" />
+        <input type="text" name="search" placeholder="Search furniture..." value="{{ search_query }}" />
+        <input type="number" name="max_price" placeholder="Max $" value="{{ max_price }}" style="width: 110px;" />
+        <button type="submit" class="btn">Filter</button>
+      </form>
+    </div>
+
+    {% if products %}
+      <div class="grid">
+        {% for p in products %}
+          <div class="card">
+            <img src="{{ p.image_url }}" alt="{{ p.name }}" />
+            <div class="card-body">
+              <span class="card-cat">{{ p.category }}</span>
+              <h3 class="card-title">{{ p.name }}</h3>
+              <p class="card-desc">{{ p.description }}</p>
+              <div class="card-footer">
+                <span class="price">${{ "%.2f"|format(p.price|float) }}</span>
+                <form method="POST" action="{{ url_for('add_to_cart', product_id=p.product_id) }}">
+                  <input type="hidden" name="name" value="{{ p.name }}" />
+                  <input type="hidden" name="price" value="{{ p.price }}" />
+                  <input type="hidden" name="image_url" value="{{ p.image_url }}" />
+                  <button type="submit" class="btn">Add to Cart</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="text-align:center; color: var(--muted); padding: 3rem;">No furniture items match your current filter.</p>
+    {% endif %}
+  </main>
+
+  <footer>
+    &copy; 2026 FurnishFusion Marketplace &bull; Built with Python Flask &amp; AWS
+  </footer>
+</body>
+</html>

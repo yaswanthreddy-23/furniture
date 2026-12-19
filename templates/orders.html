@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | FurnishFusion</title>
+  <style>
+    :root { --bg: #f8f7f4; --surface: #fff; --accent: #2c5e4f; --border: #e5e2dc; --text: #1f2421; --muted: #6c757d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    .brand { font-size: 1.5rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .container { max-width: 960px; margin: 2.5rem auto; padding: 0 5%; }
+    .order-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+    .status { background: #d1e7dd; color: #0f5132; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .alert { padding: 0.85rem; border-radius: 8px; margin-bottom: 1rem; background: #d1e7dd; color: #0f5132; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">FurnishFusion</a>
+    <a href="{{ url_for('index') }}" style="text-decoration:none; color:var(--text);">Back to Catalog</a>
+  </nav>
+
+  <main class="container">
+    <h1 style="margin-bottom: 1.5rem;">Order History</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% if orders %}
+      {% for order in orders %}
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <strong>Order #{{ order.order_id }}</strong>
+              <p style="font-size: 0.85rem; color: var(--muted);">{{ order.created_at }}</p>
+            </div>
+            <span class="status">{{ order.status }}</span>
+          </div>
+          <p><strong>Shipping to:</strong> {{ order.shipping_address }}</p>
+          <ul style="margin: 0.75rem 0 0.75rem 1.25rem;">
+            {% for item in order.get('items', []) %}
+              <li>{{ item.name }} &times; {{ item.quantity }} (${{ "%.2f"|format(item.price|float) }})</li>
+            {% endfor %}
+          </ul>
+          <p><strong>Total Paid: ${{ "%.2f"|format(order.total_amount|float) }}</strong></p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="order-card" style="text-align:center; padding:3rem; color:var(--muted);">
+        You have not placed any orders yet.
+      </div>
+    {% endif %}
+  </main>
+</body>
+</html>
