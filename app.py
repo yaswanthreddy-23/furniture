@@ -33,8 +33,8 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "furnishfusion-dev-secret-key")
-
-# AWS Configuration
+AWS_REGION = os.environ.get("AWS_REGION", "eu-north-1")
+SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "arn:aws:sns:eu-north-1:095198404460:furniturebooking")
 AWS_REGION = os.environ.get("AWS_REGION", "us-east-1")
 SNS_TOPIC_ARN = os.environ.get("SNS_TOPIC_ARN", "")
 
