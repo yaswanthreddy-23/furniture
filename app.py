@@ -17,6 +17,16 @@ from flask import (
     session,
     url_for,
 )
+# ---------------- AWS CONNECTION ----------------
+REGION = os.environ.get("AWS_REGION", "eu-north-1")
+
+dynamodb = boto3.resource('dynamodb', region_name=REGION)
+sns = boto3.client('sns', region_name=REGION)
+
+users_table = dynamodb.Table('FurnishFusion_Users')
+data_table = dynamodb.Table('FurnishFusion_Orders')
+
+SNS_TOPIC_ARN = "arn:aws:sns:eu-north-1:095198404460:furniturebooking"
 from werkzeug.security import check_password_hash, generate_password_hash
 
 load_dotenv()
